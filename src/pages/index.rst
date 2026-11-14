@@ -14,6 +14,7 @@
    theory/index
    practice/index
    appendix/index
+   changelog/index
    legal
    todo
 

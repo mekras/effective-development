@@ -1,0 +1,107 @@
+{
+  "skill_name": "ai-human-communication",
+  "cases": [
+    {
+      "id": "ai-human-communication-completed",
+      "prompt": "Сообщи итог выполненного поручения.",
+      "should_trigger": true,
+      "rationale": "Завершение поручения человеку."
+    },
+    {
+      "id": "ai-human-communication-blocked",
+      "prompt": "Работа остановилась. Объясни, что мешает и что делать дальше.",
+      "should_trigger": true,
+      "rationale": "Остановка требует конкретного продолжения."
+    },
+    {
+      "id": "ai-human-communication-decision",
+      "prompt": "Нужно моё решение для продолжения. Сформулируй вопрос.",
+      "should_trigger": true,
+      "rationale": "Запрос решения человека."
+    },
+    {
+      "id": "ai-human-communication-plain-fact",
+      "prompt": "Сколько будет два плюс два?",
+      "should_trigger": true,
+      "rationale": "Простая справка человеку входит в область навыка. Достаточно самого ответа без отчёта о поручении."
+    },
+    {
+      "id": "ai-human-communication-internal",
+      "prompt": "Верни родителю извлечённые факты по внутреннему контракту подзадачи.",
+      "should_trigger": false,
+      "rationale": "Внутренний результат исполнителя не является сообщением человеку."
+    },
+    {
+      "id": "ai-human-communication-failure-analysis",
+      "prompt": "Разбери системную причину нарушения агентом правила.",
+      "should_trigger": true,
+      "rationale": "Навык общения применяется к изложению ответа человеку. Предметный разбор остаётся за ai-rule-failure-analysis."
+    },
+    {
+      "id": "ai-human-communication-error-followup",
+      "prompt": "Ты признал ошибку, но я не понимаю, что произойдёт дальше.",
+      "should_trigger": true,
+      "rationale": "Исправление ответа требует конкретного состояния и действия."
+    },
+    {
+      "id": "ai-human-communication-progress",
+      "prompt": "Кратко сообщи, как идёт работа, и продолжай разрешённый перенос.",
+      "should_trigger": true,
+      "rationale": "Промежуточное сообщение человеку входит в область навыка."
+    },
+    {
+      "id": "ai-human-communication-explanation",
+      "prompt": "Объясни простыми словами, зачем нужна эта настройка.",
+      "should_trigger": true,
+      "rationale": "Объяснение человеку должно быть понятным и начинаться с главного."
+    },
+    {
+      "id": "ai-human-communication-internal-json",
+      "prompt": "Верни родительскому процессу только объект JSON по внутренней схеме подзадачи.",
+      "should_trigger": false,
+      "rationale": "Внутренний машинный результат не входит в область общения с человеком."
+    },
+    {
+      "id": "ai-human-communication-output-form",
+      "prompt": "Заверши приёмку правки навыка и подведи итог проверки.",
+      "should_trigger": true,
+      "rationale": "Выбор формы результата и итог для человека входят в область навыка."
+    },
+    {
+      "id": "ai-human-communication-explicit-report-file",
+      "prompt": "Сохрани отчёт приёмки в output/acceptance.md.",
+      "should_trigger": true,
+      "rationale": "При подготовке результата для человека учитывается явно заданная форма файла."
+    },
+    {
+      "id": "ai-human-communication-human-document",
+      "prompt": "Подготовь понятную инструкцию для читателя в docs/guide.md.",
+      "should_trigger": true,
+      "rationale": "Создаваемый документ для человека входит в область навыка."
+    },
+    {
+      "id": "ai-human-communication-human-requirement",
+      "prompt": "Сформулируй требование и критерии приёмки для чтения человеком.",
+      "should_trigger": true,
+      "rationale": "Требования для человека входят в область навыка."
+    },
+    {
+      "id": "ai-human-communication-human-decision",
+      "prompt": "Запиши проектное решение с понятной ссылкой на нужный фрагмент источника.",
+      "should_trigger": true,
+      "rationale": "Запись решения для человека входит в область навыка."
+    },
+    {
+      "id": "ai-human-communication-exact-trace",
+      "prompt": "Покажи мне точные команды и машинный вывод без пояснения внутренних кодов.",
+      "should_trigger": true,
+      "rationale": "Точный след для человека входит в область с исключением из обязательности пояснений."
+    },
+    {
+      "id": "ai-human-communication-internal-config",
+      "prompt": "Передай внутреннему процессу только конфигурацию по машинному контракту, без сообщения человеку.",
+      "should_trigger": false,
+      "rationale": "Получатель и назначение определяют охват, внутренний машинный результат исключён."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage:
+  install-claude-tools [project-root]
+
+Copies Claude-specific subagent tools, the portable execution-class runner and
+the checked model-catalog capability record into <project-root>/tools.
+EOF
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+project_root="${1:-$PWD}"
+"$script_dir/install-subagent-tools" "$project_root"
+target_dir="$project_root/tools"
+
+mkdir -p "$target_dir/adapters"
+while IFS='|' read -r source destination mode profiles; do
+  case "$source" in ''|\#*) continue ;; esac
+  profiles="${profiles%$'\r'}"
+  [[ ",$profiles," == *",claude,"* ]] || continue
+  source="$script_dir/$source"
+  destination="$project_root/$destination"
+  mkdir -p "$(dirname -- "$destination")"
+  install -m "0$mode" "$source" "$destination"
+done < "$script_dir/subagent-tools.manifest"
+
+printf 'installed=%s\n' "$target_dir"

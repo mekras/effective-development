@@ -1,0 +1,871 @@
+{
+  "schema_version": 2,
+  "graph": {
+    "name": "effective-development",
+    "description": "Последствия изменений материалов книги, корпуса знаний и средств сопровождения.",
+    "default_facet": "semantic",
+    "unmapped_paths": "block",
+    "ignore": [
+      ".git/**",
+      "apm_modules/**",
+      ".agents/**",
+      ".codex/**",
+      "knowledge/operations.local/**",
+      ".ai-dev-team/corpus.local/**"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "concept",
+      "title": "Замысел книги",
+      "kind": "concept",
+      "semantic_type": "цели автора и книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/goals.rst",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-docs-concept"
+      ]
+    },
+    {
+      "id": "foundations",
+      "title": "Основы",
+      "kind": "documentation",
+      "semantic_type": "учебные материалы книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/base/**",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Сверить изменённые утверждения, ссылки doc/ref и include с соседними разделами."
+      ]
+    },
+    {
+      "id": "theory",
+      "title": "Теория",
+      "kind": "documentation",
+      "semantic_type": "учебные материалы книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/theory/**",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Сверить изменённые утверждения, ссылки doc/ref и include с соседними разделами."
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Практика",
+      "kind": "documentation",
+      "semantic_type": "учебные материалы книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/practice/**",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Сверить изменённые утверждения, ссылки doc/ref и include с соседними разделами."
+      ]
+    },
+    {
+      "id": "appendices",
+      "title": "Приложения",
+      "kind": "documentation",
+      "semantic_type": "учебные материалы книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/appendix/**",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Сверить изменённые утверждения, ссылки doc/ref и include с соседними разделами."
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Навигация книги",
+      "kind": "documentation",
+      "semantic_type": "оглавления и перекрёстные ссылки",
+      "authority": "derived",
+      "representations": [
+        {
+          "path": "src/pages/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/base/**/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/theory/**/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/practice/**/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/appendix/**/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/base/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/theory/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/practice/index.rst",
+          "role": "navigation"
+        },
+        {
+          "path": "src/pages/appendix/index.rst",
+          "role": "navigation"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Проверить toctree и переходы по doc/ref в сборке Sphinx."
+      ]
+    },
+    {
+      "id": "history",
+      "title": "История изменений",
+      "kind": "documentation",
+      "semantic_type": "история изменений для читателей",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/changelog/**",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-changelog"
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "Иллюстрации и включаемые фрагменты",
+      "kind": "documentation",
+      "semantic_type": "публикуемые ресурсы книги",
+      "authority": "supporting",
+      "representations": [
+        {
+          "path": "src/pages/_static/**",
+          "role": "supporting"
+        },
+        {
+          "path": "src/pages/_include/**",
+          "role": "supporting"
+        }
+      ],
+      "checks": [
+        "ait-writing",
+        "Проверить страницы, включающие изменённый ресурс."
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Условия использования книги",
+      "kind": "documentation",
+      "semantic_type": "авторство и условия использования",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/legal.rst",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-licensing"
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Открытые вопросы книги",
+      "kind": "documentation",
+      "semantic_type": "план незавершённых материалов",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/todo.rst",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-writing"
+      ]
+    },
+    {
+      "id": "readme",
+      "title": "Переход к сайту книги",
+      "kind": "documentation",
+      "semantic_type": "точка входа из репозитория",
+      "authority": "derived",
+      "representations": [
+        {
+          "path": "README.md",
+          "role": "navigation"
+        }
+      ],
+      "checks": [
+        "ait-readme"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Корпус знаний",
+      "kind": "knowledge",
+      "semantic_type": "источники и основания книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "knowledge/**",
+          "role": "canonical"
+        },
+        {
+          "path": ".ai-dev-team/source-admission/**",
+          "role": "supporting"
+        }
+      ],
+      "checks": [
+        "kc-validation"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Сборка книги",
+      "kind": "configuration",
+      "semantic_type": "настройки Sphinx и сборка HTML/PDF",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "src/pages/conf.py",
+          "role": "canonical"
+        },
+        {
+          "path": "src/Makefile",
+          "role": "implementation"
+        },
+        {
+          "path": "Makefile",
+          "role": "implementation"
+        }
+      ],
+      "checks": [
+        "HTML: docker run --rm --tmpfs /opt/build:rw,mode=1777 -v \"$PWD/src:/docs:ro\" --entrypoint sphinx-build mekras/sphinx-doc:latest -q -W -b html /docs/pages /opt/build/html",
+        "При изменении PDF-вёрстки проверить также PDF. При изменении только текста проверить разметку и ссылки в HTML."
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Публикация и предпросмотр",
+      "kind": "delivery",
+      "semantic_type": "доставка сайта читателю",
+      "authority": "derived",
+      "representations": [
+        {
+          "path": ".github/workflows/**",
+          "role": "implementation"
+        },
+        {
+          "path": "docker-compose*.yml",
+          "role": "implementation"
+        }
+      ],
+      "checks": [
+        "ait-code-review",
+        "Сопоставить каталог публикации с выходом сборки и проверить конфигурацию затронутого способа доставки."
+      ]
+    },
+    {
+      "id": "agent-rules",
+      "title": "Правила агента и состояние настройки",
+      "kind": "process",
+      "semantic_type": "рабочие правила сопровождения книги",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "AGENTS.md",
+          "role": "canonical"
+        },
+        {
+          "path": ".ai-dev-team/state.yml",
+          "role": "supporting"
+        }
+      ],
+      "checks": [
+        "ai-audit-agent-rules"
+      ]
+    },
+    {
+      "id": "tooling",
+      "title": "Зависимости оснастки",
+      "kind": "configuration",
+      "semantic_type": "установка навыков APM",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": "apm.yml",
+          "role": "canonical"
+        },
+        {
+          "path": "apm.lock.yaml",
+          "role": "supporting"
+        }
+      ],
+      "checks": [
+        "apm audit --ci"
+      ]
+    },
+    {
+      "id": "exclusions",
+      "title": "Правила хранения файлов",
+      "kind": "configuration",
+      "semantic_type": "исключения Git и редакторские настройки",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": ".gitignore",
+          "role": "canonical"
+        },
+        {
+          "path": "htdocs/.gitignore",
+          "role": "canonical"
+        },
+        {
+          "path": "htdocs/robots.txt",
+          "role": "supporting"
+        },
+        {
+          "path": "knowledge/.gitignore",
+          "role": "canonical"
+        },
+        {
+          "path": ".ai-dev-team/.gitignore",
+          "role": "canonical"
+        },
+        {
+          "path": ".editorconfig",
+          "role": "canonical"
+        },
+        {
+          "path": "knowledge/data/.gitkeep",
+          "role": "supporting"
+        }
+      ],
+      "checks": [
+        "Проверить git check-ignore для результатов сборки и локальных материалов, сохраняя отслеживание исходников."
+      ]
+    },
+    {
+      "id": "impact",
+      "title": "Связи и обязательные проверки",
+      "kind": "process",
+      "semantic_type": "договор анализа влияния",
+      "authority": "canonical",
+      "representations": [
+        {
+          "path": ".ai-dev-team/project-impact.json",
+          "role": "canonical"
+        }
+      ],
+      "checks": [
+        "ait-impact-analysis"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "concept",
+      "to": "foundations",
+      "relation": "constrains",
+      "facets": [
+        "semantic"
+      ],
+      "rationale": "Содержание раздела должно соответствовать целям книги.",
+      "basis": true
+    },
+    {
+      "from": "concept",
+      "to": "theory",
+      "relation": "constrains",
+      "facets": [
+        "semantic"
+      ],
+      "rationale": "Содержание раздела должно соответствовать целям книги.",
+      "basis": true
+    },
+    {
+      "from": "concept",
+      "to": "practice",
+      "relation": "constrains",
+      "facets": [
+        "semantic"
+      ],
+      "rationale": "Содержание раздела должно соответствовать целям книги.",
+      "basis": true
+    },
+    {
+      "from": "concept",
+      "to": "appendices",
+      "relation": "constrains",
+      "facets": [
+        "semantic"
+      ],
+      "rationale": "Содержание раздела должно соответствовать целям книги.",
+      "basis": true
+    },
+    {
+      "from": "concept",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "concept",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "concept",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "foundations",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "foundations",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "foundations",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "theory",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "theory",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "theory",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "practice",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "practice",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "practice",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "appendices",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "appendices",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "appendices",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "assets",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "assets",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "assets",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "legal",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "legal",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "legal",
+      "to": "history",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "quality"
+      ],
+      "rationale": "Содержательные изменения требуют оценить необходимость записи в истории по AGENTS.md.",
+      "basis": false
+    },
+    {
+      "from": "plan",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "plan",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "history",
+      "to": "navigation",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Изменение состава, заголовков или ссылок требует проверить оглавления и переходы.",
+      "basis": false
+    },
+    {
+      "from": "history",
+      "to": "build",
+      "relation": "configures",
+      "facets": [
+        "structure",
+        "documentation",
+        "quality",
+        "semantic"
+      ],
+      "rationale": "Изменённые публикуемые материалы должны собираться Sphinx.",
+      "basis": false
+    },
+    {
+      "from": "theory",
+      "to": "foundations",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "structure"
+      ],
+      "rationale": "Страница base/goals/failing_doing_tasks.rst ссылается на theory/domain.",
+      "basis": false
+    },
+    {
+      "from": "foundations",
+      "to": "practice",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "structure"
+      ],
+      "rationale": "Страница practice/concept.rst опирается на base/goals/index.",
+      "basis": false
+    },
+    {
+      "from": "concept",
+      "to": "appendices",
+      "relation": "informs",
+      "facets": [
+        "structure"
+      ],
+      "rationale": "Памятка appendix/my_memo.rst ссылается на goals.",
+      "basis": false
+    },
+    {
+      "from": "knowledge",
+      "to": "foundations",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "data"
+      ],
+      "rationale": "При добавлении или изменении источника kc-impact-audit определяет, затронуты ли утверждения раздела. Корпус пока пуст, существующий текст не объявляется выведенным из него.",
+      "basis": false
+    },
+    {
+      "from": "knowledge",
+      "to": "theory",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "data"
+      ],
+      "rationale": "При добавлении или изменении источника kc-impact-audit определяет, затронуты ли утверждения раздела. Корпус пока пуст, существующий текст не объявляется выведенным из него.",
+      "basis": false
+    },
+    {
+      "from": "knowledge",
+      "to": "practice",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "data"
+      ],
+      "rationale": "При добавлении или изменении источника kc-impact-audit определяет, затронуты ли утверждения раздела. Корпус пока пуст, существующий текст не объявляется выведенным из него.",
+      "basis": false
+    },
+    {
+      "from": "knowledge",
+      "to": "appendices",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "data"
+      ],
+      "rationale": "При добавлении или изменении источника kc-impact-audit определяет, затронуты ли утверждения раздела. Корпус пока пуст, существующий текст не объявляется выведенным из него.",
+      "basis": false
+    },
+    {
+      "from": "build",
+      "to": "delivery",
+      "relation": "configures",
+      "facets": [
+        "operation",
+        "interface",
+        "structure"
+      ],
+      "rationale": "Workflow публикует HTML из htdocs/html, Docker-сервис обслуживает htdocs.",
+      "basis": false
+    },
+    {
+      "from": "delivery",
+      "to": "readme",
+      "relation": "informs",
+      "facets": [
+        "interface",
+        "operation"
+      ],
+      "rationale": "README ведёт на опубликованный сайт, изменение адреса требует проверить ссылку.",
+      "basis": false
+    },
+    {
+      "from": "tooling",
+      "to": "agent-rules",
+      "relation": "configures",
+      "facets": [
+        "interface",
+        "structure",
+        "operation"
+      ],
+      "rationale": "AGENTS.md открывает навыки, развёрнутые APM.",
+      "basis": false
+    },
+    {
+      "from": "impact",
+      "to": "agent-rules",
+      "relation": "governs",
+      "facets": [
+        "structure",
+        "operation"
+      ],
+      "rationale": "AGENTS.md и состояние должны указывать на действующий граф.",
+      "basis": false
+    },
+    {
+      "from": "exclusions",
+      "to": "knowledge",
+      "relation": "governs",
+      "facets": [
+        "structure",
+        "security"
+      ],
+      "rationale": "Правила Git должны исключать локальные материалы и отчёты корпуса.",
+      "basis": false
+    },
+    {
+      "from": "assets",
+      "to": "foundations",
+      "relation": "informs",
+      "facets": [
+        "semantic",
+        "structure",
+        "documentation",
+        "quality"
+      ],
+      "rationale": "base/goals/index.rst включает _include/refs/asylum.rst, а base/goals/achieving/understand.rst использует _static/base/goals/mismatch.png.",
+      "basis": false
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 ### Файлы IDE
 /.idea
+
+
+# APM dependencies
+apm_modules/

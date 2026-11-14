@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Установщик по общим правилам установщиков оснастки (навык ai-setup-apm,
+# references/tooling-installers.md): install-* [project-root], копирование в
+# tools/, строка installed= в конце.
+
+usage() {
+  cat <<'EOF'
+Usage:
+  install-codex-tools [project-root]
+
+Copies Codex-specific subagent tools plus the portable model-check tool into
+<project-root>/tools.
+If project-root is omitted, uses the current directory.
+EOF
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+project_root="${1:-$PWD}"
+"$script_dir/install-subagent-tools" "$project_root"
+target_dir="$project_root/tools"
+
+while IFS='|' read -r source destination mode profiles; do
+  case "$source" in ''|\#*) continue ;; esac
+  profiles="${profiles%$'\r'}"
+  [[ ",$profiles," == *",codex,"* ]] || continue
+  source="$script_dir/$source"
+  destination="$project_root/$destination"
+  mkdir -p "$(dirname -- "$destination")"
+  install -m "0$mode" "$source" "$destination"
+done < "$script_dir/subagent-tools.manifest"
+
+printf 'installed=%s\n' "$target_dir"

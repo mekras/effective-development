@@ -1,0 +1,52 @@
+# Корпус пока пуст. Зарегистрированных и порученных источников нет.
+# content_selection, fetch, transcribe, normalize, statements, coverage_gap,
+# traceability, semantic_review, strong_review, corroboration, source_check,
+# verification: неприменимы до допуска первого источника. При его добавлении
+# kc-setup обязан проверить носитель и подготовить применимую механику.
+# Смысловые очереди выполняет текущий агент через профильные навыки коллекции.
+# human_decision: решения пользователя, сейчас задач нет.
+# concepts: текущий агент через kc-concepts, сейчас проверка отсутствия входов.
+# impact_audit: текущий агент через kc-impact-audit, сейчас проверка отсутствия дельты.
+# apply_changes: текущий агент, сейчас проверка отсутствия выводов и правок.
+# corpus_validation: команда валидатора ниже. Указатели пересобирает штатный
+# run-corpus-operations.py --rebuild-indexes. Отчёт и состояние исключены из Git.
+# Безопасные предложения по книге сохраняются для согласования, без автоправок.
+operations_version: 1
+transfer_policy:
+  mode: propose_only
+impact_report:
+  path: knowledge/operations.local/impact-findings.yml
+surface_paths:
+  user_documentation:
+  - src/pages/**
+  - README.md
+access_profiles:
+  path: knowledge/operations.local/access-profiles.yml
+report:
+  path: knowledge/operations.local/corpus-operations.md
+run_state:
+  path: knowledge/operations.local/corpus-pipeline.json
+human_attention:
+  max_active_groups: 20
+normalized_artifacts:
+- normalized.md
+- message.md
+- stenogram.txt
+stages:
+  corpus_validation:
+    commands:
+    - id: validate-corpus
+      argv:
+      - python3
+      - .agents/skills/kc-inventory/scripts/validate-corpus-layout.py
+      - knowledge
+      - --project-root
+      - .
+      - --strict-admission
+      - --strict-statements
+      - --strict-concepts
+      - --strict-verification
+      working_directory: .
+      write_paths: [knowledge]
+      required: true
+adapters: {}

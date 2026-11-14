@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "operations": [
+    {
+      "id": "validate-git-boundary",
+      "script": "scripts/validate-apm-git-boundary.py",
+      "command_prefix": [],
+      "inputs": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "accept-empty-git-project",
+      "script": "scripts/validate-apm-git-boundary.py",
+      "fixture": "evals/script-fixtures/empty-project",
+      "covers": [
+        "validate-git-boundary"
+      ],
+      "prepare": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "{fixture}"
+        ]
+      ],
+      "command": [
+        "{python}",
+        "{script}",
+        "{fixture}"
+      ],
+      "expect": {
+        "stdout_contains": [
+          "Отслеживаемых Git проекций зависимостей APM не найдено."
+        ]
+      },
+      "requires": [
+        "git"
+      ]
+    },
+    {
+      "id": "reject-missing-project",
+      "script": "scripts/validate-apm-git-boundary.py",
+      "fixture": "evals/script-fixtures/empty-project",
+      "command": [
+        "{python}",
+        "{script}",
+        "{fixture}/missing-project"
+      ],
+      "expect": {
+        "exit_code": 2,
+        "stderr_contains": [
+          "не найден каталог проекта"
+        ]
+      }
+    },
+    {
+      "id": "reject-tracked-apm-dependency",
+      "script": "scripts/validate-apm-git-boundary.py",
+      "fixture": "evals/script-fixtures/empty-project",
+      "covers": [
+        "validate-git-boundary"
+      ],
+      "requires": [
+        "apm",
+        "git"
+      ],
+      "prepare": [
+        [
+          "git",
+          "init",
+          "--quiet",
+          "{fixture}"
+        ],
+        [
+          "git",
+          "-C",
+          "{fixture}",
+          "add",
+          ".agents/skills/dependency/README.md"
+        ]
+      ],
+      "command": [
+        "{python}",
+        "{script}",
+        "{fixture}"
+      ],
+      "expect": {
+        "exit_code": 1,
+        "stderr_contains": [
+          ".agents/skills/dependency/README.md",
+          "example/dependency"
+        ]
+      }
+    }
+  ]
+}

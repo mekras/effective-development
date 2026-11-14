@@ -1,0 +1,199 @@
+product: mekras/ai-dev-team
+setup:
+  operating_context:
+    kind: noncommercial
+  project_profile:
+    forms:
+    - book
+    users:
+    - software-developers
+    interfaces:
+    - html
+    - pdf
+    delivery:
+    - github-pages
+    - pdf-build
+  review:
+    directions:
+    - name: рабочий контекст проекта
+      status: сделано
+      basis: 'Ответ пользователя: вариант 1 — некоммерческий'
+      evidence: Текущий диалог
+      limitations: []
+    - name: профиль проекта
+      status: сделано
+      basis: Книга для разработчиков, HTML и PDF
+      evidence: src/pages/index.rst; src/pages/goals.rst; Makefile
+      limitations: []
+    - name: концепция проекта
+      status: сделано
+      basis: Пользователь подтвердил раздел «Цели книги» как актуальное описание замысла
+      evidence: src/pages/goals.rst прочитан через ait-docs-concept и подтверждён
+        пользователем. AGENTS.md, раздел «Проект и источники», содержит однозначный
+        указатель
+      limitations: []
+    - name: README.md
+      status: сделано
+      basis: Пользователь ограничил изменение README ссылкой на сайт книги
+      evidence: 'Сайт https://mekras.github.io/effective-development/ проверен прямым
+        HTTP-запросом: код 200, заголовок «Эффективная разработка — Эффективная разработка
+        ПО», оглавление книги присутствует. В README добавлена только ссылка «Читать
+        книгу». Самопроверка ait-readme: ссылка ведёт к первому действию читателя,
+        описание и внутренние ссылки не добавлены'
+      limitations: []
+    - name: правила для агентов и клиентские инструкции
+      status: сделано
+      basis: Пользователь согласовал создание AGENTS.md и перечисленные правила
+      evidence: 'Самопроверка через ai-audit-agent-rules: проверены порядок чтения,
+        подключение ait-routing и ai-human-communication, область проекта, указатель
+        концепции, публичность, сохранение прежних изменений и политика Git. Ссылки
+        существуют. Существенных замечаний в согласованном охвате нет'
+      limitations:
+      - Автоматическая загрузка и первый ответ в новой корневой сессии не проверены
+    - name: журнал изменений
+      status: сделано
+      basis: Пользователь согласовал раздел истории, черновик, подключение к оглавлению
+        и правило в AGENTS.md
+      evidence: 'src/pages/changelog/index.rst и unreleased.rst созданы. Подключение
+        src/pages/index.rst проверено Sphinx 9.1.0: HTML-сборка с -q -W завершилась
+        кодом 0. Самопроверка через ait-changelog и ai-audit-agent-rules: история
+        предназначена читателям, правило ссылается на существующие страницы, прошлые
+        записи не придуманы'
+      limitations: []
+    - name: журналы решений
+      status: не требуется
+      basis: По шлюзу ait-decisions не выявлено ближайшего значимого выбора, требующего
+        журнала. Обратимые настройки сохраняются в инструкциях и состоянии.
+      evidence: Применён шлюз значимости ait-decisions. История изменений книги согласована
+        и создана отдельно. Новое спорное или дорогое для отмены решение в текущей
+        области не установлено.
+      limitations:
+      - Порядок факторов для будущего значимого выбора не установлен. Отказ от журналов
+        пользователем не зафиксирован.
+      revisit_when: Появится значимый выбор о содержании, устройстве или поставке
+        книги с долговечными последствиями либо прямое поручение вести журнал.
+    - name: корпус знаний
+      status: сделано
+      basis: Пользователь согласовал настройку нового корпуса в knowledge
+      evidence: 'Самопроверка kc-inventory, kc-setup, kc-pipeline и kc-validation.
+        Строгий валидатор: 0 источников, ошибок нет. Полный проход 550d2f53-c51b-4256-a395-2cbf1c83f993
+        завершён штатно с кодом 0 и status completed. Глобальные стадии закрыты, команда
+        corpus_validation выполнена, итоговая операционная проверка пройдена'
+      limitations:
+      - Корпус пуст. Получение и обработка конкретного источника проверяются при его
+        допуске.
+    - name: разработка на основе спецификаций
+      status: не требуется
+      basis: Канонический результат — авторский текст книги. Sphinx создаёт стандартные
+        HTML/PDF. Запроса на spec-as-source и условий для инициативной оценки реконструируемой
+        программной реализации нет.
+      evidence: Проверены условия применимости ait-reconstructability. src/pages содержит
+        авторские RST, src/Makefile вызывает стандартный sphinx-build. Корпус пуст.
+        Концепция в src/pages/goals.rst описывает упорядочивание знаний в книге.
+      limitations: []
+    - name: граф влияния проекта
+      status: сделано
+      basis: Пользователь согласовал создание графа и подключение в AGENTS.md
+      evidence: 'Граф версии 2. Самопроверка ait-impact-analysis: validate без проблем,
+        coverage без непокрытых путей. Сценарий смыслового изменения главы достигает
+        истории и сборки. Проверены включения ресурсов и ссылки между главами. Указатели
+        в AGENTS.md и состоянии совпадают'
+      limitations: []
+    - name: .gitignore
+      status: сделано
+      basis: Проверены существующие правила исключений для фактических результатов
+        сборки, зависимостей и локального слоя корпуса
+      evidence: git check-ignore подтвердил исключение htdocs/check-output.html, knowledge/operations.local/corpus-pipeline.json,
+        knowledge/data/example/source.local.pdf и apm_modules/example. Правила находятся
+        в .gitignore, htdocs/.gitignore и knowledge/.gitignore. Исходная правка корневого
+        .gitignore сохранена отдельно
+      limitations: []
+    - name: лицензия
+      status: сделано
+      basis: Сохранена уже указанная в проекте лицензия, новая лицензия не выбиралась.
+      evidence: README.md содержит название произведения, автора и ссылку на CC BY
+        4.0. src/pages/legal.rst указывает того же автора и отдельную атрибуцию чужих
+        материалов. Официальная страница https://creativecommons.org/licenses/by/4.0/deed.ru
+        доступна. Отдельный LICENSE для текущей настройки не требуется.
+      limitations:
+      - Совместимость каждого будущего внешнего источника проверяется при его допуске.
+        Полный аудит прав на все ранее написанные главы не входил в настройку.
+    - name: подагенты
+      status: не требуется
+      basis: Действующая инструкция запрещает запуск без явного поручения
+      evidence: Инструкции текущей сессии; отдельного поручения нет
+      limitations: []
+    - name: индекс Git, схема сообщений коммитов и проверки
+      status: сделано
+      basis: Политика индекса выбрана пользователем и закреплена в AGENTS.md. Проверки
+        назначены графом. Схема сообщений коммитов не нужна для ближайшего действия.
+      evidence: 'HTML-сборка с -q -W прошла ранее для текущих RST. Строгая проверка
+        корпуса и полный проход завершены. Аудит APM в текущем ходе: 10 проверок прошли.
+        Граф validate/coverage/assess пройден. git diff --cached --check пройден.
+        Прежние изменения установки APM не добавляются в индекс.'
+      limitations:
+      - 'Схему сообщений нужно выбрать при подготовке коммита. PDF не собирался: PDF-вёрстка
+        не менялась.'
+      revisit_when: Поручение подготовить сообщение или выполнить коммит.
+    - name: установка APM
+      status: сделано
+      basis: Проект потребляет ai-dev-team и не публикует коллекцию APM
+      evidence: 'apm audit --ci в завершающем ходе: все 10 проверок прошли, дрейфа
+        нет'
+      limitations: []
+    status: complete
+    completed_at: '2026-11-14'
+    scope: Настройка текущего проекта-книги и установленной оснастки. Будущие решения
+      сохраняются с условиями возврата.
+    verification_method: Самопроверка основным агентом. Независимая проверка не проводилась.
+  concept:
+    status: confirmed
+    path: src/pages/goals.rst
+    section: Цели книги
+  visibility: public
+  git:
+    enabled: true
+    staging_policy: current-task-agent-changes-only
+  changelog:
+    status: present
+    kind: reader_facing_book_history
+    path: src/pages/changelog/index.rst
+    current_path: src/pages/changelog/unreleased.rst
+  knowledge:
+    status: present
+    path: knowledge
+    source_admission_status: confirmed
+    admission_decisions_path: .ai-dev-team/source-admission/
+    operations_path: knowledge/operations.yml
+    last_verified_run: 550d2f53-c51b-4256-a395-2cbf1c83f993
+  impact_graph:
+    status: present
+    path: .ai-dev-team/project-impact.json
+    schema_version: 2
+  sdd:
+    status: not_applicable
+    reason: Канонический результат — авторский текст книги. Sphinx создаёт стандартные
+      HTML/PDF. Запроса на spec-as-source и условий для инициативной оценки реконструируемой
+      программной реализации нет.
+    revisit_when: Проект начнёт создавать программный продукт либо пользователь запросит
+      SDD или реконструируемость.
+  commit_messages:
+    status: present
+    scheme: pro-git
+    evidence: Пользователь принял рекомендацию Pro Git перед выполнением коммита
+    rule_path: AGENTS.md
+  decision_records:
+    status: not_required_current_scope
+    reason: По шлюзу ait-decisions не выявлено ближайшего значимого выбора, требующего
+      журнала. Обратимые настройки сохраняются в инструкциях и состоянии.
+    revisit_when: Появится значимый выбор о содержании, устройстве или поставке книги
+      с долговечными последствиями либо прямое поручение вести журнал.
+  decision_priorities:
+    status: unknown
+    next_step: Выяснить применимые факторы и порядок перед значимым проектным решением.
+    revisit_when: Значимый выбор, требующий сравнения альтернатив.
+  license:
+    status: present
+    identifier: CC-BY-4.0
+    notice: README.md
+    author: Красильников Михаил Евгеньевич
