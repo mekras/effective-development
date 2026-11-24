@@ -25,10 +25,11 @@
 
 ## Что получится
 
-Итог различает наблюдения, причины, гипотезы и изменения. Если нужна правка
-источника истины, она проходит через [`ai-work-control`](../../../apm_modules/mekras/apm-marketplace/packages/ai-agent-supervisor/.apm/skills/ai-work-control/README.md),
-а готовый результат можно принять через
-[`ai-work-result-evaluation`](../../../apm_modules/mekras/apm-marketplace/packages/ai-agent-supervisor/.apm/skills/ai-work-result-evaluation/README.md).
+Итог начинается с вывода: что исправлено или какое действие нужно и кто его
+выполнит. Он различает наблюдения, причины, гипотезы и изменения. Если нужна
+правка источника истины, она проходит через
+[контроль работы](../../../apm_modules/mekras/apm-marketplace/packages/ai-agent-supervisor/.apm/skills/ai-work-control/README.md), а готовый результат можно
+принять через [оценку результата](../../../apm_modules/mekras/apm-marketplace/packages/ai-agent-supervisor/.apm/skills/ai-work-result-evaluation/README.md).
 
 ## Полезные материалы
 

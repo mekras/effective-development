@@ -16,4 +16,4 @@ devDependencies:
   apm:
     - git: https://github.com/mekras/apm-marketplace
       path: packages/ai-dev-team
-      ref: ai-dev-team--v1.1.0
+      ref: ai-dev-team--v1.4.7
